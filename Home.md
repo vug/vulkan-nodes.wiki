@@ -33,9 +33,16 @@ I started this project by introducing a package manager to my toolset, and found
 
 ## Vcpkg installation
 
-* `cd SOME_FOLDER`
 * `git clone https://github.com/Microsoft/vcpkg.git`
-* `cd vcpkg` (now `SOME_FOLDER/vcpkg` is the vcpkg root and we'll set environment variable)
+* in vcpkg folder, run `.\bootstrap-vcpkg.bat`
+* Add two environment variables (See https://github.com/microsoft/vcpkg/blob/master/docs/users/config-environment.md)
+ * `VCPKG_ROOT` to vcpkg folder. An example: `C:\Users\vug\dev\vcpkg`
+ * `VCPKG_DEFAULT_TRIPLET` to `x64-windows`
+* with `VCPKG_ROOT` set our project configuration can be independent of absolute path for vcpkg. See https://docs.microsoft.com/en-us/cpp/build/cmake-presets-vs?view=msvc-170#enable-vcpkg-integration
+
+More on CMakePresets
+* https://docs.microsoft.com/en-us/cpp/build/cmake-presets-json-reference
+* https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html
 
 * Only developed on Windows so far. Did not introduce any platform specific code, but it might not work as it is on any other platform.
 * `git clone https://github.com/vug/vulkan-nodes`
