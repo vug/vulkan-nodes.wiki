@@ -26,6 +26,21 @@ Exact output of Vulkan Bootstrap example project:
 ![Screenshot 2022-01-03 042321](https://user-images.githubusercontent.com/6636020/147915633-ced079d2-1824-4cdd-96ca-249bcea24714.png)
 
 # Starting the project
+
+I had some knowledge in preparing a development environment for a Python project. How to create a virtual environment for a new project, how to install libraries with given versions for that project only using project manager and a "requirements" file etc. My first attempt to switch that kind of an environment in C++ was to use CMake for everything from build to package management. Learned how to fetch source code and install vendor/dependency libraries but doing package management via CMake is awkward. FindPackage is more meant to be used for Unix-like environment where libraries are globally installed etc.
+
+I started this project by introducing a package manager to my toolset, and found vcpkg easy on Windows.
+
+## Vcpkg installation
+
+* `cd SOME_FOLDER`
+* `git clone https://github.com/Microsoft/vcpkg.git`
+* `cd vcpkg` (now `SOME_FOLDER/vcpkg` is the vcpkg root and we'll set environment variable)
+
+* Only developed on Windows so far. Did not introduce any platform specific code, but it might not work as it is on any other platform.
+* `git clone https://github.com/vug/vulkan-nodes`
+* I use Visual Studio 2022 with "Desktop development with C++" Workload enabled in Visual Studio Installer. If you want to have an IDE independent CMake development please see https://vcpkg.io/en/getting-started.html
+
 * Visual Studio 2022
 * CMake project
 * etc...
