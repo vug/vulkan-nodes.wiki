@@ -8,6 +8,16 @@
 
 # Progress
 
+## ImNodes
+* Added https://github.com/Nelarius/imnodes as a dependency
+* Unfortunately that project didn't have any CMakeLists or vcpkg and I did not want to waste time on preparing CMake commands to download the code from GitHub, make it into a library and add it to the project. Therefore, just copied the project files under new `dependencies/` folder.
+* Defined a simple Graph structure where each entity has an id (graph has a counter to keep track of things) and a simple NodeEditor class that visualizes that graph via ImNodes (by looking at provided examples). So far, so good!
+* Next is 
+  * to choose a simple Vulkan CreateInfo struct, and create it using ImNodes. 
+  * Also should learn about graph persistence (how to serialize and store it, and load it and recreate objects etc.)
+
+![image](https://user-images.githubusercontent.com/6636020/148496226-1b34ac92-7281-4c6a-b494-29f741820481.png)
+
 ## `VulkanContext` and ImGui
 * Added ImGui with Vulkan and GLFW backends and with docking-experimental branch to the project as dependency
 * Improved `VulkanContext` abstraction using VkBootstrap library. 
