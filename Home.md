@@ -8,6 +8,16 @@
 
 # Progress
 
+## UI Generation for Attributes
+
+* Trying to figure out how to build a mechanism that is going to create a Node for manipulating a struct without much boilerplate code.
+* I want the UI rendering logic to loop over attributes (which can be int, enum, string etc) and draw a corresponding UI. And manipulating the UI will update members of a struct.
+* https://github.com/vug/vulkan-nodes/commit/697935882df15267a35363296d7df230c2b65f71 demonstrate two ideas (learned the inheritence based solution from [stl \- std::variant vs pointer to base class for heterogeneous containers in C\+\+ \- Stack Overflow](https://stackoverflow.com/questions/59784261/stdvariant-vs-pointer-to-base-class-for-heterogeneous-containers-in-c))
+  * One is to use a vector of `shared_ptr` to `BaseAttribute` and each derived attribute class is basically a reference to a primitive.
+  * Other is to use a `variant` of `reference_wrapper`s to primitives. This way no abstract class and derived classes are needed. Less boilerplate code.
+
+![image](https://user-images.githubusercontent.com/6636020/148705207-b16ba663-ab41-4bda-8aa5-5512317ac20a.png)
+
 ## ImNodes
 * Added https://github.com/Nelarius/imnodes as a dependency
 * Unfortunately that project didn't have any CMakeLists or vcpkg and I did not want to waste time on preparing CMake commands to download the code from GitHub, make it into a library and add it to the project. Therefore, just copied the project files under new `dependencies/` folder.
