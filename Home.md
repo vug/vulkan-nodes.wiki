@@ -16,7 +16,8 @@
 * A Node can be `Node` or `ObjectViewerNode`. Former has a vector of `ValueAttributes` as `inputs` and a single `ObjectAttribute` as output. Whereas `ObjectViewerNode` has only a single `ObjectAttribute` as input. Goal of `ObjectViewerNode` is to debug visualize content of every regular node. (Maybe `ObjectEditNode` is a better name for `Node`. Later, for each Vulkan struct I can have a ObjectEditNode, which, even later, can, somehow, be code-generated.)
 
 ![image](https://user-images.githubusercontent.com/6636020/149083378-715d46aa-2f0e-4c9a-bf28-2dc9cf5d0644.png)
-editing MyStruct2 node updates the values in Viewer node too, since they refer to the same object in memory!
+
+editing "MyStruct1" node updates the values in "Viewer" node too, since they refer to the same object in memory!
 
 ## UI Generation for Attributes
 
