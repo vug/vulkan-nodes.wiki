@@ -8,6 +8,16 @@
 
 # Progress
 
+## Object Viewer Node
+
+* My goal is to have one Node per Vulkan CreateInfo struct which'll output the object
+* To achieve that Vulkan Nodes should be able to create a editing UI for arbitrary struct (not necessarily auto-generated)
+* An Attribute can be `ValueAttribute` or `ObjectAttribute` inheriting from the same `AttributeBase`
+* A Node can be `Node` or `ObjectViewerNode`. Former has a vector of `ValueAttributes` as `inputs` and a single `ObjectAttribute` as output. Whereas `ObjectViewerNode` has only a single `ObjectAttribute` as input. Goal of `ObjectViewerNode` is to debug visualize content of every regular node. (Maybe `ObjectEditNode` is a better name for `Node`. Later, for each Vulkan struct I can have a ObjectEditNode, which, even later, can, somehow, be code-generated.)
+
+![image](https://user-images.githubusercontent.com/6636020/149083378-715d46aa-2f0e-4c9a-bf28-2dc9cf5d0644.png)
+editing MyStruct2 node updates the values in Viewer node too, since they refer to the same object in memory!
+
 ## UI Generation for Attributes
 
 * Trying to figure out how to build a mechanism that is going to create a Node for manipulating a struct without much boilerplate code.
