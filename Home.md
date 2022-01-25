@@ -8,6 +8,15 @@
 
 # Progress
 
+## Creating Links
+
+* Use `ImNodes::IsLinkCreated` and `ImNodes::IsLinkDestroyed` to detect creation and deletion of links
+* `ViewerNodeDrawer` visitor to Draw given attributes in `ObjectViewerNode`
+* `ViewerInputAttribute`'s `ObjectRef` is not optional, allowing viewer node not show anything when nothing is connected
+* `Graph::AddLink` abstraction that updates `ViewerInputAttribute`'s `ObjectRef` based on connected output. (if already connected, disconnects first)
+
+![Vulkan Nodes 2022-01-25 02-35-39](https://user-images.githubusercontent.com/6636020/150932881-b9d888dc-969e-4c1b-94a4-b6affeb86395.gif)
+
 ## Object Viewer Node
 
 * My goal is to have one Node per Vulkan CreateInfo struct which'll output the object
