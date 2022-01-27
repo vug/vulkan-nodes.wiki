@@ -8,6 +8,14 @@
 
 # Progress
 
+## Introducing new values (enums) and objects, Adding Nodes via UI
+
+* New values can be added easily thanks to `AttributeDrawer` visitor. Just add the new type `ValueRef` `std::variant` and overload `AttributeDrawer::operator()`
+* New object nodes can be added easily thanks to `ObjectEditorNode::InputAddingVisitor`. Just add the new type to `ObjectRef` `std::variant` and overload `InputAddingVisitor::operator()` (and also `ViewerNodeDrawer::operator()` for ViewerNode to be able to debug/display its content)
+* Press A to get a pop-up menu to choose from a list of nodes to add. Currently only MyStruct, YourStruct, and Viewer
+
+![Vulkan Nodes 2022-01-26 23-27-23](https://user-images.githubusercontent.com/6636020/151292850-93f8dfe4-7fdd-48b2-af0b-115d752735d0.gif)
+
 ## Creating Links
 
 * Use `ImNodes::IsLinkCreated` and `ImNodes::IsLinkDestroyed` to detect creation and deletion of links
